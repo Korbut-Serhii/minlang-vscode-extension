@@ -1,0 +1,202 @@
+{
+  "name": "MinLang",
+  "scopeName": "source.minlang",
+  "fileTypes": ["minl"],
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#multiline-strings" },
+    { "include": "#fstrings" },
+    { "include": "#strings" },
+    { "include": "#struct-definition" },
+    { "include": "#function-definition" },
+    { "include": "#keywords" },
+    { "include": "#constants" },
+    { "include": "#numbers" },
+    { "include": "#operators" },
+    { "include": "#builtin-functions" },
+    { "include": "#identifiers" }
+  ],
+  "repository": {
+
+    "comments": {
+      "name": "comment.line.double-hash.minlang",
+      "match": "##.*$"
+    },
+
+    "multiline-strings": {
+      "name": "string.quoted.triple.minlang",
+      "begin": "\"\"\"",
+      "end": "\"\"\"",
+      "patterns": [
+        { "include": "#escape-sequences" }
+      ]
+    },
+
+    "fstrings": {
+      "name": "string.interpolated.minlang",
+      "begin": "f\"",
+      "end": "\"",
+      "patterns": [
+        {
+          "name": "meta.interpolation.minlang",
+          "begin": "\\{",
+          "end": "\\}",
+          "beginCaptures": { "0": { "name": "punctuation.section.interpolation.begin.minlang" } },
+          "endCaptures":   { "0": { "name": "punctuation.section.interpolation.end.minlang" } },
+          "patterns": [
+            { "include": "#numbers" },
+            { "include": "#operators" },
+            { "include": "#builtin-functions" },
+            { "include": "#identifiers" }
+          ]
+        },
+        { "include": "#escape-sequences" }
+      ]
+    },
+
+    "strings": {
+      "name": "string.quoted.double.minlang",
+      "begin": "\"",
+      "end": "\"",
+      "patterns": [
+        { "include": "#escape-sequences" }
+      ]
+    },
+
+    "escape-sequences": {
+      "name": "constant.character.escape.minlang",
+      "match": "\\\\[ntr\"\\\\]"
+    },
+
+    "struct-definition": {
+      "comment": "struct Name { ... } — highlights the struct keyword and its name",
+      "match": "\\b(struct)\\s+([A-Z][A-Za-z0-9_]*)",
+      "captures": {
+        "1": { "name": "keyword.declaration.struct.minlang" },
+        "2": { "name": "entity.name.type.struct.minlang" }
+      }
+    },
+
+    "function-definition": {
+      "comment": "fn name(...) { } — highlights fn and the function name",
+      "match": "\\b(fn)\\s+([a-z_][A-Za-z0-9_]*)",
+      "captures": {
+        "1": { "name": "keyword.declaration.function.minlang" },
+        "2": { "name": "entity.name.function.minlang" }
+      }
+    },
+
+    "keywords": {
+      "patterns": [
+        {
+          "comment": "Declaration keywords",
+          "name": "keyword.declaration.minlang",
+          "match": "\\b(L|fn|struct)\\b"
+        },
+        {
+          "comment": "Control flow",
+          "name": "keyword.control.minlang",
+          "match": "\\b(if|elif|el|wh|lp|in|brk|cnt|rt|try|catch|use)\\b"
+        },
+        {
+          "comment": "self — special instance reference",
+          "name": "variable.language.self.minlang",
+          "match": "\\bself\\b"
+        }
+      ]
+    },
+
+    "constants": {
+      "patterns": [
+        {
+          "name": "constant.language.boolean.minlang",
+          "match": "\\b(T|F)\\b"
+        },
+        {
+          "name": "constant.language.null.minlang",
+          "match": "\\bnil\\b"
+        },
+        {
+          "name": "constant.language.numeric.minlang",
+          "match": "\\b(pi|inf|nan)\\b"
+        }
+      ]
+    },
+
+    "numbers": {
+      "patterns": [
+        {
+          "name": "constant.numeric.float.minlang",
+          "match": "\\b\\d+\\.\\d+\\b"
+        },
+        {
+          "name": "constant.numeric.integer.minlang",
+          "match": "\\b\\d+\\b"
+        }
+      ]
+    },
+
+    "operators": {
+      "patterns": [
+        {
+          "name": "keyword.operator.assignment.compound.minlang",
+          "match": "(\\+=|-=|\\*=|/=|%=)"
+        },
+        {
+          "name": "keyword.operator.power.minlang",
+          "match": "\\*\\*"
+        },
+        {
+          "name": "keyword.operator.comparison.minlang",
+          "match": "(==|!=|<=|>=|<|>)"
+        },
+        {
+          "name": "keyword.operator.logical.minlang",
+          "match": "(&&|\\|\\||!(?!=))"
+        },
+        {
+          "name": "keyword.operator.nil-safe.minlang",
+          "match": "\\?\\."
+        },
+        {
+          "name": "keyword.operator.ternary.minlang",
+          "match": "(\\?|:)"
+        },
+        {
+          "name": "keyword.operator.assignment.minlang",
+          "match": "(?<![=!<>])=(?!=)"
+        },
+        {
+          "name": "keyword.operator.arithmetic.minlang",
+          "match": "[+\\-*/%]"
+        }
+      ]
+    },
+
+    "builtin-functions": {
+      "comment": "All built-in functions — coloured distinctly from user-defined ones",
+      "name": "support.function.builtin.minlang",
+      "match": "\\b(sqrt|abs|pow|floor|ceil|rnd|max|min|log|sin|cos|tan|int|flt|str|bool|toInt|toFlt|canInt|canFlt|isInt|isFlt|isStr|isLst|isDct|isBool|isNil|isObj|type|instanceof|className|len|up|lo|trim|split|join|find|sub|rep|replace|contains|startsWith|endsWith|fmt|rng|push|pop|sort|rev|flat|sum|count|idx|zip2|uniq|map|flt2|red|slice|keys|values|items|hasKey|delKey|merge|now|sleep|clock|date|rand|randInt|shuffle|pick|read|write|append|exists|exit|sysArgs|sysEnv)(?=\\s*\\()"
+    },
+
+    "identifiers": {
+      "patterns": [
+        {
+          "comment": "Struct type names — PascalCase treated as type",
+          "name": "entity.name.type.minlang",
+          "match": "\\b[A-Z][A-Za-z0-9_]*\\b"
+        },
+        {
+          "comment": "Function calls — name followed by (",
+          "name": "entity.name.function.call.minlang",
+          "match": "\\b([a-z_][A-Za-z0-9_]*)(?=\\s*\\()"
+        },
+        {
+          "comment": "Regular identifiers",
+          "name": "variable.other.minlang",
+          "match": "\\b[a-z_][A-Za-z0-9_]*\\b"
+        }
+      ]
+    }
+  }
+}

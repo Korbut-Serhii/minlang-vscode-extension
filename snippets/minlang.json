@@ -1,0 +1,120 @@
+{
+  "Variable declaration": {
+    "prefix": "L",
+    "body": ["L ${1:name} = ${2:value}"],
+    "description": "Declare a variable"
+  },
+  "Print line": {
+    "prefix": "ptl",
+    "body": ["ptl ${1:\"text\"}"],
+    "description": "Print with newline"
+  },
+  "Print f-string": {
+    "prefix": "ptf",
+    "body": ["ptl f\"${1}\""],
+    "description": "Print an f-string"
+  },
+  "If block": {
+    "prefix": "if",
+    "body": [
+      "if ${1:condition} {",
+      "\t${2}",
+      "}"
+    ],
+    "description": "If statement"
+  },
+  "If / else block": {
+    "prefix": "ifel",
+    "body": [
+      "if ${1:condition} {",
+      "\t${2}",
+      "} el {",
+      "\t${3}",
+      "}"
+    ],
+    "description": "If / else statement"
+  },
+  "For loop": {
+    "prefix": "lp",
+    "body": [
+      "lp ${1:i} in rng(${2:10}) {",
+      "\t${3}",
+      "}"
+    ],
+    "description": "For loop with rng"
+  },
+  "For loop over list": {
+    "prefix": "lpin",
+    "body": [
+      "lp ${1:item} in ${2:list} {",
+      "\t${3}",
+      "}"
+    ],
+    "description": "For loop over a list"
+  },
+  "While loop": {
+    "prefix": "wh",
+    "body": [
+      "wh ${1:condition} {",
+      "\t${2}",
+      "}"
+    ],
+    "description": "While loop"
+  },
+  "Function definition": {
+    "prefix": "fn",
+    "body": [
+      "fn ${1:name}(${2:params}) {",
+      "\t${3}",
+      "\trt ${4:result}",
+      "}"
+    ],
+    "description": "Function definition"
+  },
+  "Struct definition": {
+    "prefix": "struct",
+    "body": [
+      "struct ${1:Name} {",
+      "\tfn init(${2:params}) {",
+      "\t\tself.${3:field} = ${3:field}",
+      "\t}",
+      "",
+      "\tfn str() {",
+      "\t\trt f\"${1}({self.${3}})\"",
+      "\t}",
+      "}"
+    ],
+    "description": "Struct definition with init and str"
+  },
+  "Try / catch": {
+    "prefix": "try",
+    "body": [
+      "try {",
+      "\t${1}",
+      "} catch ${2:e} {",
+      "\tptl f\"Error: {${2}}\"",
+      "}"
+    ],
+    "description": "Try / catch block"
+  },
+  "Use module": {
+    "prefix": "use",
+    "body": ["use \"${1:module.minl}\""],
+    "description": "Import a module"
+  },
+  "Map": {
+    "prefix": "map",
+    "body": ["map(${1:list}, fn(${2:x}) { rt ${3} })"],
+    "description": "Map over a list"
+  },
+  "Filter": {
+    "prefix": "flt2",
+    "body": ["flt2(${1:list}, fn(${2:x}) { rt ${3} })"],
+    "description": "Filter a list"
+  },
+  "Reduce": {
+    "prefix": "red",
+    "body": ["red(${1:list}, fn(${2:acc}, ${3:x}) { rt ${2} + ${3} }, ${4:0})"],
+    "description": "Reduce a list"
+  }
+}

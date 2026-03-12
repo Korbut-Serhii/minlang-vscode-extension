@@ -1,0 +1,79 @@
+{
+  "name": "minlang",
+  "displayName": "MinLang",
+  "description": "Syntax highlighting and diagnostics for MinLang (.minl files)",
+  "version": "1.2.0",
+  "publisher": "Weksar-minlang",
+  "engines": { "vscode": "^1.75.0" },
+  "categories": ["Programming Languages", "Linters"],
+  "activationEvents": ["onLanguage:minlang"],
+  "main": "./extension.js",
+  "contributes": {
+    "languages": [
+      {
+        "id": "minlang",
+        "aliases": ["MinLang", "minlang"],
+        "extensions": [".minl"],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "minlang",
+        "scopeName": "source.minlang",
+        "path": "./syntaxes/minlang.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "minlang",
+        "path": "./snippets/minlang.json"
+      }
+    ],
+    "configuration": {
+      "title": "MinLang",
+      "properties": {
+        "minlang.pythonPath": {
+          "type": "string",
+          "default": "py",
+          "description": "Path to the Python executable used to run minlang.py"
+        },
+        "minlang.interpreterPath": {
+          "type": "string",
+          "default": "",
+          "description": "Absolute path to minlang.py. Leave empty to search automatically."
+        },
+        "minlang.enableDiagnostics": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable real-time error checking via minlang.py"
+        },
+        "minlang.diagnosticsDelay": {
+          "type": "number",
+          "default": 300,
+          "description": "Milliseconds to wait after the last keystroke before re-checking"
+        }
+      }
+    },
+    "commands": [
+      {
+        "command": "minlang.runFile",
+        "title": "MinLang: Run current file",
+        "icon": "$(play)"
+      },
+      {
+        "command": "minlang.selectInterpreter",
+        "title": "MinLang: Select interpreter (minlang.py)"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "minlang.runFile",
+          "when": "resourceExtname == .minl",
+          "group": "navigation"
+        }
+      ]
+    }
+  }
+}
